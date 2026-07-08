@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ürün Listesi</title>
+</head>
+<body>
+<nav>
+    <a href="/">Ana Sayfa</a> |
+    <a href="/urun">Ürünler</a> |
+    <a href="/uretimemri">Üretim Emirleri</a> |
+    <a href="/hammadde">Hammadde Stok</a>
+</nav>
+<hr>
+<h1>Ürün Listesi</h1>
+
+<a href="/urun/yeni">Yeni Ürün Ekle</a>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Ürün Kodu</th>
+        <th>Ürün Adı</th>
+        <th>Renk</th>
+        <th>Kapasite</th>
+        <th>İşlemler</th>
+    </tr>
+    <tr th:each="urun : ${urunler}">
+        <td th:text="${urun.id}"></td>
+        <td th:text="${urun.urunKodu}"></td>
+        <td th:text="${urun.urunAdi}"></td>
+        <td th:text="${urun.renk}"></td>
+        <td th:text="${urun.kapasite}"></td>
+        <td>
+            <a th:href="@{/urun/guncelle/{id}(id=${urun.id})}">Güncelle</a>
+            <a th:href="@{/urun/sil/{id}(id=${urun.id})}">Sil</a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

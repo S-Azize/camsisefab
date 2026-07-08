@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Hammadde Stok</title>
+</head>
+<body>
+<nav>
+    <a href="/">Ana Sayfa</a> |
+    <a href="/urun">Ürünler</a> |
+    <a href="/uretimemri">Üretim Emirleri</a> |
+    <a href="/hammadde">Hammadde Stok</a>
+</nav>
+<hr>
+<h1>Hammadde Stok Listesi</h1>
+
+<a href="/hammadde/yeni">Yeni Hammadde Ekle</a>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Hammadde Adı</th>
+        <th>Mevcut Miktar</th>
+        <th>Kritik Seviye</th>
+        <th>Birim</th>
+        <th>İşlemler</th>
+    </tr>
+    <tr th:each="stok : ${stoklar}">
+        <td th:text="${stok.id}"></td>
+        <td th:text="${stok.hammaddeAdi}"></td>
+        <td th:text="${stok.mevcutMiktar}"></td>
+        <td th:text="${stok.kritikSeviye}"></td>
+        <td th:text="${stok.birim}"></td>
+        <td>
+            <a th:href="@{/hammadde/guncelle/{id}(id=${stok.id})}">Güncelle</a>
+            <a th:href="@{/hammadde/sil/{id}(id=${stok.id})}">Sil</a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

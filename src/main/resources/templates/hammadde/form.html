@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Hammadde Formu</title>
+</head>
+<body>
+<nav>
+    <a href="/">Ana Sayfa</a> |
+    <a href="/urun">Ürünler</a> |
+    <a href="/uretimemri">Üretim Emirleri</a> |
+    <a href="/hammadde">Hammadde Stok</a>
+</nav>
+<hr>
+<h1>Hammadde Ekle / Güncelle</h1>
+
+<form th:action="@{/hammadde/kaydet}" th:object="${hammaddeStok}" method="post">
+    <input type="hidden" th:field="*{id}"/>
+
+    <label>Hammadde Adı:</label>
+    <input type="text" th:field="*{hammaddeAdi}"/><br/>
+
+    <label>Mevcut Miktar:</label>
+    <input type="number" th:field="*{mevcutMiktar}"/><br/>
+
+    <label>Kritik Seviye:</label>
+    <input type="number" th:field="*{kritikSeviye}"/><br/>
+
+    <label>Birim:</label>
+    <input type="text" th:field="*{birim}"/><br/>
+
+    <button type="submit">Kaydet</button>
+    <a href="/hammadde">İptal</a>
+</form>
+
+</body>
+</html>

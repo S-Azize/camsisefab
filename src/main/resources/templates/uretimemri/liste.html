@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Üretim Emirleri</title>
+</head>
+<body>
+<nav>
+    <a href="/">Ana Sayfa</a> |
+    <a href="/urun">Ürünler</a> |
+    <a href="/uretimemri">Üretim Emirleri</a> |
+    <a href="/hammadde">Hammadde Stok</a>
+</nav>
+<hr>
+<h1>Üretim Emirleri</h1>
+
+<a href="/uretimemri/yeni">Yeni Üretim Emri Ekle</a>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Sipariş No</th>
+        <th>Ürün</th>
+        <th>Hedef Miktar</th>
+        <th>Gerçekleşen</th>
+        <th>Durum</th>
+        <th>Başlangıç Tarihi</th>
+        <th>İşlemler</th>
+    </tr>
+    <tr th:each="emir : ${emirler}">
+        <td th:text="${emir.id}"></td>
+        <td th:text="${emir.siparisNo}"></td>
+        <td th:text="${emir.urun != null ? emir.urun.urunAdi : '-'}"></td>
+        <td th:text="${emir.hedefMiktar}"></td>
+        <td th:text="${emir.gerceklesenMiktar}"></td>
+        <td th:text="${emir.durum}"></td>
+        <td th:text="${emir.baslangicTarihi}"></td>
+        <td>
+            <a th:href="@{/uretimemri/guncelle/{id}(id=${emir.id})}">Güncelle</a>
+            <a th:href="@{/uretimemri/sil/{id}(id=${emir.id})}">Sil</a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

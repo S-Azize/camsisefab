@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Üretim Emri Formu</title>
+</head>
+<body>
+<nav>
+    <a href="/">Ana Sayfa</a> |
+    <a href="/urun">Ürünler</a> |
+    <a href="/uretimemri">Üretim Emirleri</a> |
+    <a href="/hammadde">Hammadde Stok</a>
+</nav>
+<hr>
+<h1>Üretim Emri Ekle / Güncelle</h1>
+
+<form th:action="@{/uretimemri/kaydet}" th:object="${uretimEmri}" method="post">
+    <input type="hidden" th:field="*{id}"/>
+
+    <label>Sipariş No:</label>
+    <input type="text" th:field="*{siparisNo}"/><br/>
+
+    <label>Ürün:</label>
+    <select th:field="*{urun}">
+        <option th:each="u : ${urunler}"
+                th:value="${u.id}"
+                th:text="${u.urunAdi}"></option>
+    </select><br/>
+
+    <label>Hedef Miktar:</label>
+    <input type="number" th:field="*{hedefMiktar}"/><br/>
+
+    <label>Gerçekleşen Miktar:</label>
+    <input type="number" th:field="*{gerceklesenMiktar}"/><br/>
+
+    <label>Durum:</label>
+    <input type="text" th:field="*{durum}"/><br/>
+
+    <label>Başlangıç Tarihi:</label>
+    <input type="date" th:field="*{baslangicTarihi}"/><br/>
+
+    <button type="submit">Kaydet</button>
+    <a href="/uretimemri">İptal</a>
+</form>
+
+</body>
+</html>
